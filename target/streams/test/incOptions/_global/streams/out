@@ -1,0 +1,12 @@
+[debug] Created transactional ClassFileManager with tempDir = /Users/zaibkhan/Lamora/lamora-backend/target/scala-3.3.7/test-classes.bak
+[debug] About to delete class files:
+[debug] We backup class files:
+[debug] Created transactional ClassFileManager with tempDir = /Users/zaibkhan/Lamora/lamora-backend/target/scala-3.3.7/test-classes.bak
+[debug] About to delete class files:
+[debug] We backup class files:
+[debug] Registering generated classes:
+[debug] 	GreetingSpec.class
+[debug] 	GreetingSpec$.class
+[debug] 	GreetingSpec.tasty
+[debug] 	GreetingSpec$.tasty
+[debug] Removing the temporary directory used for backing up class files: /Users/zaibkhan/Lamora/lamora-backend/target/scala-3.3.7/test-classes.bak

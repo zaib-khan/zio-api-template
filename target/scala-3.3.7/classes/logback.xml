@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+  <conversionRule
+    conversionWord="coloredKvp"
+    class="backend.logging.ColoredKeyValuePairConverter" />
+
+  <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder>
+      <pattern>%green(%d{HH:mm:ss.SSS}) %highlight(%-5level) %blue(%logger{40}) - %msg %coloredKvp%n</pattern>
+    </encoder>
+  </appender>
+
+  <logger name="zio.http.Server.ServerLive" level="OFF" />
+
+  <root level="${BACKEND_LOG_LEVEL:-INFO}">
+    <appender-ref ref="CONSOLE" />
+  </root>
+</configuration>

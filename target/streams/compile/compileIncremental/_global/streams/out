@@ -1,0 +1,6 @@
+[debug] [zinc] IncrementalCompile -----------
+[debug] IncrementalCompile.incrementalCompile
+[debug] previous = Stamps for: 22 products, 11 sources, 10 libraries
+[debug] current source = Set(${BASE}/src/main/scala/backend/Main.scala, ${BASE}/src/main/scala/backend/example/domain/Greeting.scala, ${BASE}/src/main/scala/backend/health/HealthRoutes.scala, ${BASE}/src/main/scala/backend/config/HttpServerConfig.scala, ${BASE}/src/main/scala/backend/config/ApplicationConfig.scala, ${BASE}/src/main/scala/backend/http/AppRoutes.scala, ${BASE}/target/scala-3.3.7/src_managed/main/sbt-buildinfo/BuildInfo.scala, ${BASE}/src/main/scala/backend/example/http/GreetingRoutes.scala, ${BASE}/src/main/scala/backend/bootstrap/StartupDisplay.scala, ${BASE}/src/main/scala/backend/logging/ApplicationLogger.scala, ${BASE}/src/main/scala/backend/logging/ColoredKeyValuePairConverter.scala)
+[debug] > initialChanges = InitialChanges(Changes(added = Set(), removed = Set(), changed = Set(), unmodified = ...),Set(),Set(),API Changes: Set())
+[debug] No changes
