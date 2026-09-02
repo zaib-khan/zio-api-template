@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/zio-api-template/zio-backend-template.iml" filepath="$PROJECT_DIR$/.idea/modules/zio-api-template/zio-backend-template.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/zio-api-template/zio-backend-template.main.iml" filepath="$PROJECT_DIR$/.idea/modules/zio-api-template/zio-backend-template.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/zio-api-template/zio-backend-template.test.iml" filepath="$PROJECT_DIR$/.idea/modules/zio-api-template/zio-backend-template.test.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/zio-api-template/zio-backend-template.zio-backend-template-build.iml" filepath="$PROJECT_DIR$/.idea/modules/zio-api-template/zio-backend-template.zio-backend-template-build.iml" />
+    </modules>
+  </component>
+</project>
