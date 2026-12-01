@@ -3,6 +3,7 @@ package backend
 import backend.bootstrap.StartupDisplay
 import backend.config.{ApplicationConfig, HttpServerConfig}
 import backend.http.AppRoutes
+import backend.example.service.GreetingService
 import backend.logging.ApplicationLogger
 import zio.*
 import zio.http.*
@@ -15,7 +16,7 @@ object Main extends ZIOAppDefault:
     Runtime.setConfigProvider(ConfigProvider.fromResourcePath()) ++
       (Runtime.removeDefaultLoggers >>> SLF4J.slf4j)
 
-  def run: ZIO[Any, Nothing, ExitCode] =
+  def run: ZIO[Any, Nothing, Unit] =
     loadConfiguration
       .flatMap { case (config, httpConfig) =>
         runApplication(config, httpConfig).foldCauseZIO(
@@ -35,13 +36,20 @@ object Main extends ZIOAppDefault:
         )
       }
       .catchAllCause { cause =>
-        (ZIO.logError("Application configuration failed") *>
-          ZIO.logDebugCause("Configuration failure details", cause)).as(ExitCode.failure)
+        val reason = cause.failureOption.getOrElse("Unexpected configuration failure")
+        ApplicationLogger.configurationFailed(reason).as(ExitCode.failure)
+      }
+      .flatMap { code =>
+        if code == ExitCode.success then ZIO.unit else exit(code)
       }
 
   private val loadConfiguration =
-    ZIO.config(ApplicationConfig.descriptor) <&>
-      ZIO.config(HttpServerConfig.descriptor)
+    ZIO
+      .config(ApplicationConfig.descriptor)
+      .mapError(_ => "Invalid or missing backend application configuration") <&>
+      ZIO
+        .config(HttpServerConfig.descriptor)
+        .mapError(_ => "Invalid or missing zio.http.server configuration")
 
   private def runApplication(
       config: ApplicationConfig,
@@ -60,4 +68,4 @@ object Main extends ZIOAppDefault:
         (started - startedAt) / 1000000L
       )
       never <- ZIO.never
-    } yield never).provide(Server.configured())
+    } yield never).provide(Server.configured(), GreetingService.live)

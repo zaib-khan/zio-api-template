@@ -31,6 +31,7 @@ unnecessary personal information.
 
 | Event | Level | Meaning |
 | --- | --- | --- |
+| `application.configuration.failed` | `ERROR` | Configuration could not be loaded; the reason identifies the affected section. |
 | `application.started` | `INFO` | The HTTP server is listening. |
 | `application.startup.failed` | `ERROR` | Startup failed with a concise reason. |
 

@@ -9,6 +9,7 @@ code and gains architectural layers only when they serve a concrete need.
 src/main/scala/backend/
 ├── example/
 │   ├── domain/Greeting.scala
+│   ├── service/
 │   └── http/GreetingRoutes.scala
 ├── health/HealthRoutes.scala
 ├── http/AppRoutes.scala
@@ -68,9 +69,9 @@ Infrastructure details depend on domain concepts, never the reverse.
 
 ## Example feature
 
-The `example` package intentionally contains only a domain value and an HTTP
-route. It demonstrates package ownership without inventing unused service or
-repository layers. Replace or remove it when creating a real product.
+The `example` package demonstrates a domain rule, a service and use case,
+and typed HTTP endpoints. The stateless greeting requires no repository.
+Replace or remove this feature when creating a real product.
 
 ## Evolution strategy
 

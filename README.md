@@ -29,6 +29,7 @@ The server listens on port `8080` by default.
 ```bash
 curl http://localhost:8080/health
 curl http://localhost:8080/greeting
+curl -X POST http://localhost:8080/greetings -H "Content-Type: application/json" -d '{"name":"Zaib"}'
 ```
 
 Expected responses:
@@ -36,7 +37,11 @@ Expected responses:
 ```text
 Backend is running
 Hello, World!
+{"message":"Bonjour Zaib !"}
 ```
+
+A blank name returns HTTP 400 with `{"code":"invalid_name","message":"Name must not be empty"}`.
+The generated API documentation is available at `http://localhost:8080/docs`.
 
 ## Useful commands
 
@@ -50,6 +55,23 @@ sbt startBackendOnWarn
 sbt startBackendOnError
 ```
 
+## Local environment
+
+The `startBackend` tasks read an optional `.env` file in the project root on
+each launch. Copy `.env.example` to `.env` to set local defaults. Environment
+variables already present in the sbt process take precedence over `.env`;
+`startBackendOnDebug`, `startBackendOnWarn`, and `startBackendOnError` explicitly
+set their respective log level above both sources. The ordinary `startBackend`
+uses the configured level, or INFO when none is set. `sbt run` does not load
+`.env`.
+
+The file accepts one `KEY=VALUE` assignment per line, optionally prefixed by
+`export `. Blank lines and lines beginning with `#` are ignored. Whitespace
+around keys and values is trimmed; matching surrounding single or double quotes
+are removed. Values can contain `=`. Shell expansion, escape processing, and
+inline comments are not supported. Lines without `=` or with an empty key are
+ignored; the last assignment for a repeated key wins.
+
 ## Project structure
 
 ```text
@@ -58,6 +80,7 @@ src/main/scala/backend/
 ├── config/                # Typed configuration
 ├── example/
 │   ├── domain/            # Example domain model
+│   ├── service/ # Greeting use case
 │   └── http/              # Example feature routes
 ├── health/                # Health endpoint
 ├── http/                  # Central route composition

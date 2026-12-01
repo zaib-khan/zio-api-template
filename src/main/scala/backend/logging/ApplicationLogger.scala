@@ -28,6 +28,15 @@ object ApplicationLogger:
       }
     }
 
+  def configurationFailed(reason: String): UIO[Unit] =
+    ZIO.logAnnotate("version", BuildInfo.version) {
+      event("application.configuration.failed") {
+        ZIO.logAnnotate("reason", reason) {
+          ZIO.logError("Application configuration failed")
+        }
+      }
+    }
+
   def startupFailed(
       config: ApplicationConfig,
       host: String,
