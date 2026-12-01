@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<project version="4">
-  <component name="ScalaCompilerConfiguration">
-    <option name="separateProdTestSources" value="true" />
-    <profile name="sbt 1" modules="zio-api-template_4713,zio-api-template_4713.main,zio-api-template_4713.test,zio-backend-template,zio-backend-template.main,zio-backend-template.test" />
-  </component>
-</project>

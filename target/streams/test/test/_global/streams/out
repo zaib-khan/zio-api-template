@@ -1,4 +1,0 @@
-[debug] Running TaskDef(backend.example.domain.GreetingSpec, zio.test.sbt.ZioSpecFingerprint$@1bbfac97, false, [SuiteSelector])
-[info] Completed tests
-[debug] Passed tests:
-[debug] 	backend.example.domain.GreetingSpec
